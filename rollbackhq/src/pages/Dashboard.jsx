@@ -1,5 +1,71 @@
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+
 function Dashboard() {
-  return <h2>Dashboard</h2>;
+  const records = useSelector((state) => state.records);
+  const changes = useSelector((state) => state.changes);
+  const snapshots = useSelector((state) => state.snapshots);
+
+  // Derived counts - calculated from state, not stored
+  const pendingCount = changes.filter((c) => c.status === "pending").length;
+  const flaggedCount = changes.filter((c) => c.status === "flagged").length;
+
+  return (
+    <div>
+      <h2>Dashboard</h2>
+
+      <div className="kpi-row">
+        <div className="kpi-card">
+          <span className="kpi-number">{records.length}</span>
+          <span className="kpi-label">Protected Records</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-number kpi-blue">{pendingCount}</span>
+          <span className="kpi-label">Pending Approval</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-number kpi-red">{flaggedCount}</span>
+          <span className="kpi-label">Anomalies Flagged</span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-number kpi-green">{snapshots.length}</span>
+          <span className="kpi-label">Snapshots Stored</span>
+        </div>
+      </div>
+
+      <h3>Recent AI-Driven Changes</h3>
+      <table className="changes-table">
+        <thead>
+          <tr>
+            <th>Record</th>
+            <th>Field</th>
+            <th>Old → New</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {changes.map((change) => (
+            <tr key={change.id}>
+              <td>{change.recordId}</td>
+              <td>{change.field}</td>
+              <td>
+                {change.oldValue} → {change.newValue}
+              </td>
+              <td>
+                <span className={`badge badge-${change.status}`}>
+                  {change.status}
+                </span>
+              </td>
+              <td>
+                <Link to="/ai-changes">Review</Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 export default Dashboard;
