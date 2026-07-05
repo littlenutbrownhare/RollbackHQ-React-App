@@ -9,13 +9,16 @@ function History() {
   // BLANK 1: local state for the active filter.
   // Call the state variable `filter`, the setter `setFilter`,
   // and make "all" the starting value.
-  // const [ ??? , ??? ] = useState( ??? );
+  const [filter, setFilter] = useState("all");
 
   // BLANK 2: the visible entries.
   // If filter is "all" -> show every entry.
   // Otherwise -> only entries whose .action equals the filter.
   // Hint: a ternary works nicely:
-  // const visibleEntries = filter === "all" ? ??? : auditLog.filter( ??? );
+  const visibleEntries =
+    filter === "all"
+      ? auditLog
+      : auditLog.filter((entry) => entry.action === filter);
 
   return (
     <div>
@@ -45,11 +48,18 @@ function History() {
           </tr>
         </thead>
         <tbody>
-          {/* BLANK 3: map visibleEntries to table rows.
-              Columns: entry.recordId, a status badge like the Dashboard's
-              (hint: badge-${entry.action}), entry.detail, and
-              new Date(entry.timestamp).toLocaleString().
-              Don't forget key={entry.id} on the <tr>. */}
+          {visibleEntries.map((entry) => (
+            <tr key={entry.id}>
+              <td>{entry.recordId}</td>
+              <td>
+                <span className={`badge badge-${entry.action}`}>
+                  {entry.action}
+                </span>
+              </td>
+              <td>{entry.detail}</td>
+              <td>{new Date(entry.timestamp).toLocaleString()}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
