@@ -255,6 +255,7 @@
 .label-initial { color: #888; }
 .label-approved { color: #16a34a; }
 .label-rolled-back { color: #2563eb; }
+.label-auto-captured { color: #d97706; }
 
 .timeline-time {
   font-size: 0.75rem;
@@ -272,4 +273,9 @@ select {
   border-radius: 8px;
   border: 1px solid #ccc;
   margin-bottom: 8px;
+}
+.btn-simulate {
+  background: #2563eb;
+  color: white;
+  margin-bottom: 20px;
 }

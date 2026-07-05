@@ -1,18 +1,33 @@
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
+import { addChange } from "../store/changesSlice";
+import { addSnapshot } from "../store/snapshotsSlice";
+import { simulateChange } from "../utils/simulateChange";
 
 function Dashboard() {
   const records = useSelector((state) => state.records);
   const changes = useSelector((state) => state.changes);
   const snapshots = useSelector((state) => state.snapshots);
+  const dispatch = useDispatch();
 
   // Derived counts - calculated from state, not stored
   const pendingCount = changes.filter((c) => c.status === "pending").length;
   const flaggedCount = changes.filter((c) => c.status === "flagged").length;
 
+  const handleSimulate = () => {
+    const { change, snapshot } = simulateChange(records, snapshots);
+    // Snapshot FIRST - protect before we even look at the proposal
+    dispatch(addSnapshot(snapshot));
+    dispatch(addChange(change));
+  };
+
   return (
     <div>
       <h2>Dashboard</h2>
+
+      <button className="btn btn-simulate" onClick={handleSimulate}>
+        🤖 Simulate AI Change
+      </button>
 
       <div className="kpi-row">
         <div className="kpi-card">
