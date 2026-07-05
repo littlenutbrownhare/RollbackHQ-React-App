@@ -6,7 +6,7 @@ export const initialRecords = [
   { id: "REC-2041", name: "Q3 Sales Forecast", field: "amount", value: 1260 },
   { id: "REC-1180", name: "Warehouse Stock", field: "units", value: 44 },
   { id: "REC-0992", name: "Vendor Contract", field: "status", value: "closed" },
-  { id: "REC-0871", name: "Monthly Revenue", field: "total", value: 9355 },
+  { id: "REC-0871", name: "Monthly Revenue", field: "total", value: 9300 },
   { id: "REC-0455", name: "Refund Budget", field: "amount", value: 500 },
 ];
 
