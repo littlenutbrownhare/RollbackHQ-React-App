@@ -329,3 +329,30 @@ select {
   color: #666;
   font-size: 0.85rem;
 }
+/* ---------- Responsive: stack layout on small screens ---------- */
+
+@media (max-width: 640px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    gap: 4px;
+  }
+
+  .sidebar-logo {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .changes-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
