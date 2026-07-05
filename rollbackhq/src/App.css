@@ -306,3 +306,26 @@ select {
   color: #2563eb;
   border: 1px solid #2563eb;
 }
+/* ---------- Settings ---------- */
+
+.settings-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-card input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 120px;
+}
+
+.settings-hint {
+  color: #666;
+  font-size: 0.85rem;
+}

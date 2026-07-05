@@ -3,7 +3,7 @@
 
 const THRESHOLD_PERCENT = 500; // flag changes bigger than this
 
-export function simulateChange(records, snapshots) {
+export function simulateChange(records, snapshots, thresholdPercent) {
   // 1. Pick a random record with a numeric value
   const numericRecords = records.filter((r) => typeof r.value === "number");
   const record =

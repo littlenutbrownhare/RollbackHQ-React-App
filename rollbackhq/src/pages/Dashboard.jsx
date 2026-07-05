@@ -9,16 +9,19 @@ function Dashboard() {
   const changes = useSelector((state) => state.changes);
   const snapshots = useSelector((state) => state.snapshots);
   const dispatch = useDispatch();
+  const settings = useSelector((state) => state.settings);
+  
 
   // Derived counts - calculated from state, not stored
   const pendingCount = changes.filter((c) => c.status === "pending").length;
   const flaggedCount = changes.filter((c) => c.status === "flagged").length;
 
   const handleSimulate = () => {
-    const { change, snapshot } = simulateChange(records, snapshots);
-    // Snapshot FIRST - protect before we even look at the proposal
-    dispatch(addSnapshot(snapshot));
-    dispatch(addChange(change));
+   const { change, snapshot } = simulateChange(
+      records,
+      snapshots,
+      settings.thresholdPercent
+    );
   };
 
   return (

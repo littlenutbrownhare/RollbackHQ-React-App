@@ -3,6 +3,7 @@ import recordsReducer from "./recordsSlice";
 import changesReducer from "./changesSlice";
 import snapshotsReducer from "./snapshotsSlice";
 import auditLogReducer from "./auditLogSlice";
+import settingsReducer from "./settingsSlice";
 
 const STORAGE_KEY = "rollbackhq-state";
 
@@ -24,6 +25,7 @@ export const store = configureStore({
     changes: changesReducer,
     snapshots: snapshotsReducer,
     auditLog: auditLogReducer,
+    settings: settingsReducer,
   },
   // If a save exists, start from it instead of the mock data
   preloadedState: loadState(),
