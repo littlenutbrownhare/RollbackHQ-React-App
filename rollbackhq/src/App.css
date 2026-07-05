@@ -279,3 +279,30 @@ select {
   color: white;
   margin-bottom: 20px;
 }
+/* ---------- History filters ---------- */
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.filter-active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.badge-rolled-back {
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
