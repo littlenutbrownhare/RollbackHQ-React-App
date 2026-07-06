@@ -2,6 +2,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { addChange } from "../store/changesSlice";
 import { addSnapshot } from "../store/snapshotsSlice";
+import { addAuditEntry } from "../store/auditLogSlice";
 import { simulateChange } from "../utils/simulateChange";
 
 function Dashboard() {
