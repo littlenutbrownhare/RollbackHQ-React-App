@@ -29,7 +29,7 @@ function Dashboard() {
       <h2>Dashboard</h2>
 
       <button className="btn btn-simulate" onClick={handleSimulate}>
-        🤖 Simulate AI Change
+        Simulate AI Change
       </button>
 
       <div className="kpi-row">
