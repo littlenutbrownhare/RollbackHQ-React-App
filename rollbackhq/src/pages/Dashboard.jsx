@@ -17,8 +17,13 @@ function Dashboard() {
   const pendingCount = changes.filter((c) => c.status === "pending").length;
   const flaggedCount = changes.filter((c) => c.status === "flagged").length;
 
-  const handleSimulate = () => {
-  const { change, snapshot } = simulateChange(records, snapshots, settings.thresholdPercent);
+  const handleSimulate = (forceCrazy = false) => {
+    const { change, snapshot } = simulateChange(
+      records,
+      snapshots,
+      settings.thresholdPercent,
+      forceCrazy
+    );
   dispatch(addSnapshot(snapshot));      // existing: the "before" photo
   dispatch(addChange(change));          // existing: the proposal enters the inbox
 
@@ -40,8 +45,11 @@ function Dashboard() {
     <div>
       <h2>Dashboard</h2>
 
-      <button className="btn btn-simulate" onClick={handleSimulate}>
-        Simulate AI Change
+      <button className="btn btn-simulate" onClick={() => handleSimulate(false)}>
+        🤖 Simulate AI Change
+      </button>
+      <button className="btn btn-reject" onClick={() => handleSimulate(true)}>
+        ⚡ Simulate Faulty AI
       </button>
 
       <div className="kpi-row">

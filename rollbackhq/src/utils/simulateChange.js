@@ -3,14 +3,14 @@
 
 const THRESHOLD_PERCENT = 500; // flag changes bigger than this
 
-export function simulateChange(records, snapshots, thresholdPercent) {
+export function simulateChange(records, snapshots, thresholdPercent, forceCrazy = false) {
   // 1. Pick a random record with a numeric value
   const numericRecords = records.filter((r) => typeof r.value === "number");
   const record =
     numericRecords[Math.floor(Math.random() * numericRecords.length)];
 
   // 2. Propose a new value: usually small tweak, sometimes a wild error
-  const isCrazy = Math.random() < 0.3; // 30% chance of a faulty AI output
+  const isCrazy = forceCrazy || Math.random() < 0.3;; // 30% chance of a faulty AI output
   let newValue;
   if (isCrazy) {
     newValue = record.value * (10 + Math.floor(Math.random() * 90)); // 10x-100x
