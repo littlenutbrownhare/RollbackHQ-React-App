@@ -45,12 +45,15 @@ function Dashboard() {
     <div>
       <h2>Dashboard</h2>
 
-      <button className="btn btn-simulate" onClick={() => handleSimulate(false)}>
-        🤖 Simulate AI Change
-      </button>
-      <button className="btn btn-reject" onClick={() => handleSimulate(true)}>
-        ⚡ Simulate Faulty AI
-      </button>
+      <div className="simulate-row">
+        <button className="btn btn-simulate" onClick={() => handleSimulate(false)}>
+          🤖 Simulate AI Change
+        </button>
+        
+        <button className="btn btn-reject" onClick={() => handleSimulate(true)}>
+          ⚡ Simulate Faulty AI
+        </button>
+      </div>
 
       <div className="kpi-row">
         <div className="kpi-card">
