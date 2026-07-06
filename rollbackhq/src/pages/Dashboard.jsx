@@ -17,12 +17,23 @@ function Dashboard() {
   const flaggedCount = changes.filter((c) => c.status === "flagged").length;
 
   const handleSimulate = () => {
-   const { change, snapshot } = simulateChange(
-      records,
-      snapshots,
-      settings.thresholdPercent
+  const { change, snapshot } = simulateChange(records, snapshots, settings.thresholdPercent);
+  dispatch(addSnapshot(snapshot));      // existing: the "before" photo
+  dispatch(addChange(change));          // existing: the proposal enters the inbox
+
+  // NEW: the system's own decision is an auditable event too
+  if (change.status === "flagged") {
+    dispatch(
+      addAuditEntry({
+        id: `AUD-${Date.now()}`,
+        recordId: change.recordId,
+        action: "flagged",
+        detail: change.reason,
+        timestamp: new Date().toISOString(),
+      })
     );
-  };
+  }
+};
 
   return (
     <div>
@@ -71,7 +82,8 @@ function Dashboard() {
                 {change.oldValue} → {change.newValue}
               </td>
               <td>
-                <span className={`badge badge-${change.status}`}>
+                <span className={`badge badge-${change.status}`}
+                 title={change.reason || ""}>
                   {change.status}
                 </span>
               </td>

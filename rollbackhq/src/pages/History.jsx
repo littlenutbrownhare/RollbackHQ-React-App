@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
-const FILTERS = ["all", "approved", "rejected", "rolled-back"];
+const FILTERS = ["all", "flagged", "approved", "rejected", "rolled-back"];
 
 function History() {
   const auditLog = useSelector((state) => state.auditLog);
